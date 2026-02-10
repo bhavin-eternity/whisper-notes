@@ -1,0 +1,79 @@
+{
+  "name": "windows-note-app",
+  "version": "1.0.0",
+  "description": "Local-first Windows note app built with Electron and React.",
+  "main": "src/main/main.js",
+  "scripts": {
+    "build:renderer": "node scripts/build-renderer.mjs",
+    "check:main": "node --check src/main/main.js && node --check src/main/preload.js",
+    "verify": "npm run check:main && npm run build:renderer",
+    "start": "npm run build:renderer && set ELECTRON_RUN_AS_NODE=&& electron .",
+    "pack": "npm run build:renderer && electron-builder --dir",
+    "dist": "npm run build:renderer && electron-builder --win",
+    "dist:linux": "npm run build:renderer && electron-builder --linux deb",
+    "test": "node --test --test-concurrency=1 test/**/*.test.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "commonjs",
+  "dependencies": {
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4"
+  },
+  "devDependencies": {
+    "electron": "^40.2.1",
+    "esbuild": "^0.27.3",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.local.windowsnoteapp",
+    "productName": "Windows Note App",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "src/**/*",
+      "dist/**/*",
+      "scripts/**/*",
+      "package.json"
+    ],
+    "extraMetadata": {
+      "main": "src/main/main.js"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "win": {
+      "icon": "src/assets/icon.ico",
+      "signAndEditExecutable": false,
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "linux": {
+      "target": [
+        {
+          "target": "deb",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "category": "Utility",
+      "icon": "src/assets"
+    }
+  }
+}
